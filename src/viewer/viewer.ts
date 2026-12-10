@@ -1,14 +1,20 @@
 // Perturb viewer: one CRISPR screen (enhancer TAP-seq or Perturb-seq), read from static files.
 // Adapted from QuertermousLab/omics-studio hub/web/src/crispr-page.ts, without the hub's sign-in, workspaces,
 // data manager, Genome Canvas and single-cell viewer links.
-import { geneLinks, loadTests, PerturbSeq, region, SIGNIFICANT, ucscDb, ucscURL, type Test } from './data';
+import { fetchOk, geneLinks, loadTests, PerturbSeq, region, SIGNIFICANT, ucscDb, ucscURL, type Test } from './data';
 import { css, Scatter } from './plots';
 
 interface Screen {
   id: string; kind: 'enhancer' | 'perturbseq'; title: string; species?: string; assembly?: string; cell?: string;
-  /** the screen's data folder URL */
+  /** the screen's data folder URL (of the analysis shown) */
   base: string;
+  /** alternative analyses of the same screen, each with its own data folder; the first is the default */
+  analyses: { id: string; label: string; base: string; method: string; note: string }[];
+  /** PerturbNMF program effects of each target, the program viewer page and the program names */
+  programs?: { data: string; viewer: string; fdr: number; names: { id: number; name: string; category: string }[] };
 }
+/** programs.json: per target, [program, log2FC, -log10 FDR] at FDR < fdr, strongest first */
+interface ProgramEffects { fdr: number; targets: Record<string, [number, number, number][]> }
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -16,6 +22,19 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySele
 const params = new URLSearchParams(location.search);
 const C = { get down() { return css('--down'); }, get up() { return css('--up'); }, get ns() { return css('--ns'); } };
 const screen = JSON.parse(document.getElementById('screen-config')!.textContent!) as Screen;
+// the analysis shown (?a=<id>); switching reloads the page with the same target and gene
+const analysis = screen.analyses.find((a) => a.id === params.get('a')) ?? screen.analyses[0];
+screen.base = analysis.base;
+document.querySelectorAll<HTMLButtonElement>('[data-analysis]').forEach((b) => {
+  b.classList.toggle('on', b.dataset.analysis === analysis.id);
+  b.onclick = () => {
+    if (b.dataset.analysis === analysis.id) return;
+    b.dataset.analysis === screen.analyses[0].id ? params.delete('a') : params.set('a', b.dataset.analysis!);
+    location.search = params.toString();
+  };
+});
+document.querySelector('[data-method]')?.replaceChildren(analysis.method);
+document.querySelector('[data-analysis-note]')?.replaceChildren(analysis.note);
 const plotA = new Scatter($<HTMLCanvasElement>('plot-a'), $('tip-a'));
 const plotB = new Scatter($<HTMLCanvasElement>('plot-b'), $('tip-b'));
 
@@ -156,6 +175,9 @@ async function enhancer() {
 
 async function perturbseq() {
   const ps = await new PerturbSeq(screen.base).load();
+  const progs = screen.programs;
+  const progData: Promise<ProgramEffects | null> = progs ? fetchOk(progs.data).then((r) => r.json()).catch(() => null) : Promise.resolve(null);
+  const progName = new Map((progs?.names ?? []).map((p) => [p.id, p]));
   const T = ps.targets, deg = (i: number) => T[i].up + T[i].down;
   let order: number[] = [], current = Math.max(0, T.findIndex((t) => t.name === params.get('t')));
   const listSort: Sort = { key: 'deg', desc: true }, degSort: Sort = { key: 'fdr', desc: false };
@@ -224,6 +246,8 @@ async function perturbseq() {
       gene: (k) => ps.genes[e.index[k]], lfc: (k) => e.log2fc[k], fdr: (k) => -e.nlog10padj[k],
     };
     sig = sortBy(sig, degValue[degSort.key], degSort.desc);
+    const programHtml = progs ? programsOf(t.name, await progData) : '';
+    if (T[current] !== t) return;
     const kd = t.knockdown;
     $('detail').innerHTML = `<h3>${esc(t.name)}</h3>
       <p class="muted">guides at <span class="mono">${esc(t.chrom)}:${(t.start + 1).toLocaleString()}-${t.end.toLocaleString()}</span> · ${t.guides} guides ·
@@ -234,7 +258,7 @@ async function perturbseq() {
       ${sig.length ? `<div class="cx-table cx-table--short"><table class="table" data-deg><thead><tr>${th('Gene', 'gene', degSort, 'Sort by gene')}${
         th('log2FC', 'lfc', degSort, 'Sort by log2 fold change')}${th('FDR', 'fdr', degSort, 'Sort by FDR')}</tr></thead><tbody>
         ${sig.slice(0, 200).map((k) => `<tr data-g="${esc(ps.genes[e.index[k]])}"><td><b>${esc(ps.genes[e.index[k]])}</b></td><td>${lfc(e.log2fc[k])}</td><td>${p10(e.nlog10padj[k])}</td></tr>`).join('')}
-        </tbody></table></div>` : '<p class="muted">None at FDR < 0.1.</p>'}`;
+        </tbody></table></div>` : '<p class="muted">None at FDR < 0.1.</p>'}${programHtml}`;
     $('detail').querySelector<HTMLElement>('[data-csv]')!.onclick = () => {
       const ids = ps.geneIds.length > 0;
       save(csv(['gene', ...(ids ? ['gene_id'] : []), 'log2fc', 'p_value', 'adj_p_value', 'significant'], Array.from({ length: e.index.length }, (_, k) =>
@@ -246,6 +270,24 @@ async function perturbseq() {
       const g = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-g]')?.dataset.g;
       if (g) lookupGene(g);
     });
+  }
+
+  /** The PerturbNMF programs a target changes, each linked to its page in the program viewer. */
+  function programsOf(target: string, data: ProgramEffects | null) {
+    if (!progs) return '';
+    const head = `<h4>Gene programs changed <span class="muted">· PerturbNMF (K = ${progs.names.length || 50}), MAST, FDR < ${progs.fdr}</span></h4>`;
+    if (!data) return `${head}<p class="muted">Program results could not be loaded.</p>`;
+    const rows = data.targets[target] ?? [];
+    if (!rows.length) return `${head}<p class="muted">No program changes at FDR < ${progs.fdr}.</p>`;
+    const max = Math.max(...rows.map((r) => Math.abs(r[1])), 0.01);
+    return `${head}<p class="muted">${rows.length} of ${progs.names.length || 50} programs · click a program to open it in the program explorer</p>
+      <div class="cx-scroll"><table class="table cx-bars cx-programs"><tbody>${rows.map(([id, v, nlog]) => {
+        const p = progName.get(id), w = (Math.abs(v) / max) * 50;
+        return `<tr><td class="pname"><a href="${esc(`${progs.viewer}#program-${id}`)}" target="_blank" rel="noopener" title="Open program ${id} in the PerturbNMF program explorer">
+            <span class="pid">P${id}</span>${esc(p?.name ?? `Program ${id}`)} ↗</a>${p?.category ? `<small>${esc(p.category)}</small>` : ''}</td>
+          <td class="bar"><span style="${v < 0 ? `right:50%;width:${w}%` : `left:50%;width:${w}%`};background:${v < 0 ? C.down : C.up}"></span></td>
+          <td>${lfc(v)}</td><td>${p10(nlog)}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
   }
 
   async function lookupGene(gene: string) {

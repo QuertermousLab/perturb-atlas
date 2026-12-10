@@ -13,5 +13,9 @@ export interface ScreenMeta {
   species: string; assembly: string; cell: string; method: string; citation?: string;
   sources: Source[]; stats: Record<string, number>;
   reports?: { title: string; file: string }[];
+  /** alternative analyses of the same screen; the first is the default. `data` names the data folder (default: id). */
+  analyses?: { id: string; label: string; data?: string; method: string; note: string }[];
+  /** PerturbNMF program effects of each target (programs.json in the screen's data) and the program viewer page */
+  programs?: { data: string; viewer: string; names: string; fdr: number };
 }
 export const screens = screensJson as ScreenMeta[];

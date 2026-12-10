@@ -60,8 +60,6 @@ To update or add a screen:
    ```
 4. Open a pull request; merging it to `main` deploys the site.
 
-Only publish screens whose data are public (released on the IGVF Data Portal or published).
-
 ## Develop
 
 ```bash

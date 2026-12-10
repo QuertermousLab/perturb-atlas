@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { screens } from '../data/site';
+import { u } from '../data/url';
+
+const n = (v: number) => v.toLocaleString('en-US');
+const statLine = (s: (typeof screens)[number]) => s.kind === 'enhancer'
+  ? [[n(s.stats.tests), 'enhancer–gene tests'], [n(s.stats.significant), 'significant pairs']]
+  : [[n(s.stats.targets), 'targets'], [n(s.stats.genes), 'readout genes'], [n(s.stats.significant), 'significant effects']];
+const totalTests = screens.reduce((a, s) => a + (s.stats.tested ?? s.stats.tests ?? 0), 0);
+---
+<Base>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Resources · Perturb Atlas</span>
+      <h1>Perturb Atlas</h1>
+      <p class="lede">Browse the results of our CRISPRi screens in coronary artery smooth muscle cells: which genes each perturbation
+        changes, which perturbations change a gene you care about, and which enhancers at CAD risk loci control their target genes.</p>
+      <p class="hero-stats"><b>{screens.length}</b> screens · <b>{n(totalTests)}</b> perturbation–gene tests · all released on the
+        <a href="https://data.igvf.org/search/?type=MeasurementSet&lab.title=Thomas+Quertermous%2C+Stanford">IGVF Data Portal</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="eyebrow">Screens</span><h2>Open a screen</h2></div></div>
+      <div class="screens">
+        {screens.map((s) => (
+          <a class:list={['card', 'scard', 'reveal', `scard--${s.kind}`]} href={u(`${s.id}/`)}>
+            <span class="scard__kind">{s.kind === 'enhancer' ? 'Enhancer CRISPRi · TAP-seq' : `${s.species === 'Mouse' ? 'In vivo' : 'TSS'} CRISPRi · Perturb-seq`}</span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+            <dl class="scard__stats">
+              {statLine(s).map(([v, l]) => <div><dt>{v}</dt><dd>{l}</dd></div>)}
+            </dl>
+            <span class="scard__meta">{s.species} · {s.cell} · {s.sources.map((x) => x.accession).join(', ')}</span>
+            <span class="scard__open">Open viewer →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container about">
+      <div class="reveal">
+        <span class="eyebrow">How to read it</span>
+        <h2>What the viewer shows</h2>
+        <ul>
+          <li><b>Perturb-seq.</b> Targets are ranked by how many readout genes change at FDR &lt; 0.1. Pick a target to see its volcano
+            plot and affected genes; search a readout gene to see every perturbation that changes it.</li>
+          <li><b>Enhancer screens.</b> Every enhancer–gene test is plotted; pick one to see all genes tested for that element and open
+            the locus in the UCSC Genome Browser.</li>
+          <li><b>Statistics.</b> Effects are log2 fold changes against non-targeting guides from SCEPTRE calibrated tests; significance is
+            Benjamini–Hochberg FDR &lt; 0.1. A target's knockdown is confirmed when its own expression drops significantly.</li>
+          <li><b>Downloads.</b> Every table and result set can be saved as CSV from the viewer. Raw and processed files are on the
+            IGVF Data Portal under the accessions shown.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Reuse</span>
+        <h2>Data &amp; code</h2>
+        <p>The screens were processed with the lab's public workflows
+          (<a href="https://github.com/QuertermousLab/workflows">QuertermousLab/workflows</a>). If you use these results, please cite the
+          IGVF datasets and the associated publication listed on each screen.</p>
+        <div class="about__cta">
+          <a class="btn btn--primary" href="https://data.igvf.org/search/?type=MeasurementSet&lab.title=Thomas+Quertermous%2C+Stanford">IGVF Data Portal</a>
+          <a class="btn btn--light" href="/resources/">More lab resources</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-stats { color: #cdb9bd; margin: 18px 0 0; font-size: .98rem; }
+  .hero-stats b { color: #fff; }
+  .hero-stats a { color: var(--artery-bright); }
+  .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .scard { padding: 24px; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-top: 3px solid var(--artery);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .scard:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); color: inherit; }
+  .scard--enhancer { border-top-color: var(--plaque); }
+  .scard__kind { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--vein); }
+  .scard h3 { margin: 8px 0; font-size: 1.22rem; }
+  .scard p { color: var(--ink-2); font-size: .93rem; }
+  .scard__stats { display: flex; gap: 22px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .scard__stats dt { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .scard__stats dd { margin: 0; font-size: .76rem; color: var(--muted); }
+  .scard__meta { font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
+  .scard__open { margin-top: auto; font-weight: 600; font-size: .92rem; color: var(--artery); }
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .about ul { padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 10px; }
+  .about p { color: var(--ink-2); }
+  .about__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+</style>

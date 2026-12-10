@@ -1,0 +1,51 @@
+[
+  {
+    "id": "hcasmc-genome-scale-perturbseq",
+    "kind": "perturbseq",
+    "title": "HCASMC TSS CRISPRi · Perturb-seq (971 genes)",
+    "short": "971-gene Perturb-seq in coronary artery SMCs",
+    "description": "CRISPRi at the TSS of 971 genes in HCASMC, single-cell readout (Parse); SCEPTRE knockdown and global tests on 4,148 readout genes.",
+    "species": "Human", "assembly": "GRCh38", "cell": "HCASMC",
+    "method": "SCEPTRE (calibrated CRISPR screen tests)",
+    "sources": [{ "accession": "IGVFDS6248NDUW", "url": "https://data.igvf.org/analysis-sets/IGVFDS6248NDUW/" }],
+    "stats": { "targets": 971, "genes": 4149, "tested": 2837803, "significant": 8456 },
+    "reports": [{ "title": "PerturbNMF gene program explorer (K = 50)", "file": "program_viewer.html" }]
+  },
+  {
+    "id": "hcasmc-tss-perturbseq",
+    "kind": "perturbseq",
+    "title": "HCASMC TSS CRISPRi · Perturb-seq (56 genes)",
+    "short": "56 CAD and SMC regulator genes, whole transcriptome",
+    "description": "CRISPRi at the TSS of 56 CAD and SMC regulator genes in HCASMC, whole-transcriptome single-cell readout (Parse); SCEPTRE knockdown (local) and transcriptome-wide (global) tests.",
+    "species": "Human", "assembly": "GRCh38", "cell": "HCASMC",
+    "method": "SCEPTRE (calibrated CRISPR screen tests)",
+    "sources": [{ "accession": "IGVFDS6546QFJY", "url": "https://data.igvf.org/analysis-sets/IGVFDS6546QFJY/" }],
+    "stats": { "targets": 56, "genes": 19267, "tested": 908955, "significant": 5028 }
+  },
+  {
+    "id": "mouse-invivo-perturbseq",
+    "kind": "perturbseq",
+    "title": "Mouse in vivo CRISPRi · Perturb-seq (19 genes)",
+    "short": "In vivo Perturb-seq in mouse aortic SMCs",
+    "description": "AAV-delivered guide library in SMC-specific dCas9-KRAB mice (Myh11-CreERT2, ApoE−/−), aortic SMC single-cell readout; SCEPTRE knockdown and global tests.",
+    "species": "Mouse", "assembly": "GRCm39", "cell": "aortic SMC, in vivo",
+    "method": "SCEPTRE (calibrated CRISPR screen tests)",
+    "sources": [{ "accession": "IGVFDS8039PPZU", "url": "https://data.igvf.org/analysis-sets/IGVFDS8039PPZU/" }],
+    "stats": { "targets": 19, "genes": 14664, "tested": 256958, "significant": 5158 }
+  },
+  {
+    "id": "hcasmc-enhancer-tapseq",
+    "kind": "enhancer",
+    "title": "HCASMC enhancer CRISPRi · TAP-seq",
+    "short": "Enhancer CRISPRi at CAD GWAS loci",
+    "description": "CRISPRi of candidate enhancers at CAD GWAS loci in immortalized human coronary artery smooth muscle cells (HCASMC-hTERT), targeted single-cell readout (TAP-seq) of nearby genes; SCEPTRE element–gene tests.",
+    "species": "Human", "assembly": "GRCh38", "cell": "HCASMC-hTERT",
+    "method": "SCEPTRE (calibrated CRISPR screen tests)",
+    "citation": "Ramste M et al. Enhancer-targeting CRISPR screens at coronary artery disease loci suggest shared mechanisms of disease risk. medRxiv 2025",
+    "sources": [
+      { "accession": "IGVFDS8572NQGC", "url": "https://data.igvf.org/analysis-sets/IGVFDS8572NQGC/" },
+      { "accession": "IGVFDS5581QHNK", "url": "https://data.igvf.org/analysis-sets/IGVFDS5581QHNK/" }
+    ],
+    "stats": { "tests": 1726, "significant": 80 }
+  }
+]

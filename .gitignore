@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+# screen data come from the data release (scripts/fetch-data.sh), not from git
+public/data/
+.data-cache/
+.DS_Store

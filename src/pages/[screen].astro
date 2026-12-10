@@ -1,0 +1,71 @@
+---
+// One screen in the Perturb viewer: /perturb-atlas/<screen id>/
+import Base from '../layouts/Base.astro';
+import { screens, type ScreenMeta } from '../data/site';
+import { u } from '../data/url';
+import '../viewer/viewer.css';
+
+export function getStaticPaths() {
+  return screens.map((s) => ({ params: { screen: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: ScreenMeta };
+const config = { id: s.id, kind: s.kind, title: s.title, species: s.species, assembly: s.assembly, cell: s.cell, base: u(`data/${s.id}`) };
+const groups = [
+  { label: 'Perturb-seq (TSS CRISPRi)', list: screens.filter((x) => x.kind === 'perturbseq') },
+  { label: 'Enhancer screens', list: screens.filter((x) => x.kind === 'enhancer') },
+];
+---
+<Base title={s.title} description={s.description} footer={false}>
+  <div class="cx" data-cx>
+    <header class="cx-head">
+      <a class="back" href={u()}>← Perturb Atlas</a>
+      <select class="input" data-screen aria-label="Screen">
+        {groups.map((g) => (
+          <optgroup label={g.label}>
+            {g.list.map((x) => <option value={u(`${x.id}/`)} selected={x.id === s.id}>{x.title}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      {s.reports?.length ? (
+        <span class="cx-reports">
+          {s.reports.map((r) => <a class="btn btn--light btn--sm" href={u(`data/${s.id}/${r.file}`)} target="_blank" rel="noopener">{r.title} ↗</a>)}
+        </span>
+      ) : null}
+      <p class="cx-facts">{[s.species, s.cell, s.assembly, s.method].filter(Boolean).join(' · ')}</p>
+      <p class="cx-source">
+        {s.description}{s.citation && <> <em>{s.citation}</em>.</>}{' '}
+        Data: {s.sources.map((src, i) => <>{i > 0 && ', '}<a href={src.url} target="_blank" rel="noopener">IGVF {src.accession}</a></>)}
+      </p>
+    </header>
+    <div class="cx-body">
+      <aside class="cx-list">
+        <div class="cx-filter">
+          <input class="input" type="search" data-q aria-label="Filter" />
+          <label class="check"><input type="checkbox" data-sig /> <span data-sig-label>Significant only</span></label>
+        </div>
+        <div class="cx-count"><span data-count></span>
+          <button type="button" class="btn btn--xs" data-export title="Download the rows shown (search and filter applied) as CSV">Export table (CSV)</button></div>
+        <div class="cx-table"><table class="table" data-table></table></div>
+      </aside>
+      <div class="cx-main">
+        <section class="cx-panel">
+          <div class="cx-panel-head"><h3 data-title-a></h3><span class="muted" data-hint-a></span></div>
+          <div class="cx-plot"><canvas data-plot-a></canvas><div class="cx-tip" data-tip-a hidden></div></div>
+        </section>
+        <section class="cx-panel" data-panel-b hidden>
+          <div class="cx-panel-head">
+            <h3 data-title-b></h3>
+            <span class="cx-legend"><span><i style="background:var(--down)"></i>down</span><span><i style="background:var(--up)"></i>up</span><span><i style="background:var(--ns)"></i>FDR ≥ 0.1</span></span>
+            <input class="input cx-find" type="search" placeholder="Find a readout gene, press Enter" data-find aria-label="Find a readout gene" />
+          </div>
+          <div class="cx-plot"><canvas data-plot-b></canvas><div class="cx-tip" data-tip-b hidden></div></div>
+        </section>
+        <section class="cx-detail" data-detail></section>
+        <section class="cx-detail" data-lookup hidden></section>
+      </div>
+    </div>
+    <div class="cx-msg" data-msg>Loading…</div>
+  </div>
+  <script type="application/json" id="screen-config" set:html={JSON.stringify(config)} />
+  <script src="../viewer/viewer.ts"></script>
+</Base>

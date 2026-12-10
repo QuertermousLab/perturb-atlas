@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { u } from '../data/url';
+
+interface Props { title?: string; description?: string; footer?: boolean }
+const {
+  title,
+  description = 'Interactive results of the Quertermous Lab CRISPRi Perturb-seq and TAP-seq screens in coronary artery smooth muscle cells.',
+  footer = true,
+} = Astro.props;
+const fullTitle = title ? `${title} · Perturb Atlas` : 'Perturb Atlas · Quertermous Lab';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://quertermouslab.stanford.edu/og-card.png" />
+    <meta name="theme-color" content="#14070b" />
+    <script is:inline>document.documentElement.classList.remove('no-js')</script>
+  </head>
+  <body>
+    <Nav />
+    <main id="main"><slot /></main>
+    {footer && <Footer />}
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

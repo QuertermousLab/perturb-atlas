@@ -9,7 +9,15 @@ export function getStaticPaths() {
   return screens.map((s) => ({ params: { screen: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: ScreenMeta };
-const config = { id: s.id, kind: s.kind, title: s.title, species: s.species, assembly: s.assembly, cell: s.cell, base: u(`data/${s.id}`) };
+// program names are kept in the repository (src/data/program-names), so they can change without a new data release
+const nameSets = import.meta.glob<{ programs: { id: number; name: string; category: string }[] }>('../data/program-names/*.json', { eager: true, import: 'default' });
+const analyses = (s.analyses ?? [{ id: 'default', label: '', method: s.method, note: '' }])
+  .map((a) => ({ ...a, base: u(`data/${a.data ?? s.id}`) }));
+const programs = s.programs && {
+  data: u(`data/${s.id}/${s.programs.data}`), viewer: u(`data/${s.id}/${s.programs.viewer}`), fdr: s.programs.fdr,
+  names: nameSets[`../data/program-names/${s.programs.names}.json`]?.programs ?? [],
+};
+const config = { id: s.id, kind: s.kind, title: s.title, species: s.species, assembly: s.assembly, cell: s.cell, base: analyses[0].base, analyses, programs };
 const groups = [
   { label: 'Perturb-seq (TSS CRISPRi)', list: screens.filter((x) => x.kind === 'perturbseq') },
   { label: 'Enhancer screens', list: screens.filter((x) => x.kind === 'enhancer') },
@@ -31,7 +39,14 @@ const groups = [
           {s.reports.map((r) => <a class="btn btn--light btn--sm" href={u(`data/${s.id}/${r.file}`)} target="_blank" rel="noopener">{r.title} ↗</a>)}
         </span>
       ) : null}
-      <p class="cx-facts">{[s.species, s.cell, s.assembly, s.method].filter(Boolean).join(' · ')}</p>
+      {analyses.length > 1 && (
+        <div class="cx-analysis" role="group" aria-label="Analysis">
+          <span class="muted">Analysis</span>
+          {analyses.map((a, i) => <button type="button" class:list={['cx-seg', { on: i === 0 }]} data-analysis={a.id}>{a.label}</button>)}
+        </div>
+      )}
+      <p class="cx-facts">{[s.species, s.cell, s.assembly].filter(Boolean).join(' · ')} · <span data-method>{analyses[0].method}</span></p>
+      {analyses.length > 1 && <p class="cx-source cx-note" data-analysis-note>{analyses[0].note}</p>}
       <p class="cx-source">
         {s.description}{s.citation && <> <em>{s.citation}</em>.</>}{' '}
         Data: {s.sources.map((src, i) => <>{i > 0 && ', '}<a href={src.url} target="_blank" rel="noopener">IGVF {src.accession}</a></>)}

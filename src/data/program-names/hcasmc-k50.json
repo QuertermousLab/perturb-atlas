@@ -1,0 +1,255 @@
+{
+ "source": "invitro_Programs_summary(TSS_allgenes_K50).xlsx: short names combine annotation_TQ, annotation_QZ, AI_Annotation; category = Key Category",
+ "programs": [
+  {
+   "id": 1,
+   "name": "RNA processing & splicing",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 2,
+   "name": "Cytoskeleton–ECM links",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 3,
+   "name": "Cilium & DNA repair",
+   "category": "Cell Cycle & DNA"
+  },
+  {
+   "id": 4,
+   "name": "Ribosome biogenesis",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 5,
+   "name": "Metabolism & SMC maturation",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 6,
+   "name": "Protein folding & ER stress",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 7,
+   "name": "ECM & SMC development",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 8,
+   "name": "GTPase & actin signaling",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 9,
+   "name": "Ribosome & protein synthesis",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 10,
+   "name": "Actin cytoskeleton & maturation",
+   "category": "Vascular Smooth Muscle Cell Biology"
+  },
+  {
+   "id": 11,
+   "name": "Hippo & BMP / osteogenic",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 12,
+   "name": "Amino acid metabolism & mTOR",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 13,
+   "name": "ER–Golgi & vesicle trafficking",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 14,
+   "name": "MYOCD contractile & actin",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 15,
+   "name": "Adhesion & TGFβ–BMP",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 16,
+   "name": "SMC contraction–matrix adhesion",
+   "category": "Vascular Smooth Muscle Cell Biology"
+  },
+  {
+   "id": 17,
+   "name": "Unfolded protein response",
+   "category": "Protein Synthesis & Ribosome Biogenesis/Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 18,
+   "name": "ECM, TGFβ & neural guidance",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 19,
+   "name": "Collagen ECM & SMC development",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 20,
+   "name": "Wnt / Hippo & ECM adhesion",
+   "category": "Vascular & Angiogenesis"
+  },
+  {
+   "id": 21,
+   "name": "Collagens & chaperones",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 22,
+   "name": "Inflammation & NF-κB",
+   "category": "Immune & Inflammatory Responses"
+  },
+  {
+   "id": 23,
+   "name": "Hypoxia & glycolysis",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 24,
+   "name": "Remodeling & angiogenesis",
+   "category": "Vascular & Angiogenesis"
+  },
+  {
+   "id": 25,
+   "name": "Vascular development, TGFβ / IGF",
+   "category": "Vascular & Angiogenesis"
+  },
+  {
+   "id": 26,
+   "name": "Hypoxia response & adhesion",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 27,
+   "name": "BMP1–TGFβ, ECM & migration",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 28,
+   "name": "Cell–matrix interaction & modulation",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 29,
+   "name": "Actin polymerization–ECM",
+   "category": "Vascular Smooth Muscle Cell Biology"
+  },
+  {
+   "id": 30,
+   "name": "Collagen–integrin & ossification",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 31,
+   "name": "p53 DNA damage & proliferation",
+   "category": "Cell Cycle & DNA"
+  },
+  {
+   "id": 32,
+   "name": "Collagen synthesis & fibrillation",
+   "category": "Extracellular Matrix & Structural Remodeling"
+  },
+  {
+   "id": 33,
+   "name": "cAMP & G-protein signaling",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 34,
+   "name": "Receptor & synaptic signaling",
+   "category": "Low pathway enrichment"
+  },
+  {
+   "id": 35,
+   "name": "Cholesterol biosynthesis",
+   "category": "Lipid Metabolism & Foam Cell Formation"
+  },
+  {
+   "id": 36,
+   "name": "Vascular development, TGFβ / AHR",
+   "category": "Vascular & Angiogenesis"
+  },
+  {
+   "id": 37,
+   "name": "Chemokine & interleukin response",
+   "category": "Immune & Inflammatory Responses"
+  },
+  {
+   "id": 38,
+   "name": "Immediate-early & hormone signaling",
+   "category": "Immune & Inflammatory Responses"
+  },
+  {
+   "id": 39,
+   "name": "Ferroptosis & iron metabolism",
+   "category": "Vascular Homeostasis & Regulation"
+  },
+  {
+   "id": 40,
+   "name": "Proteasome & protein turnover",
+   "category": "Protein Synthesis & Ribosome Biogenesis"
+  },
+  {
+   "id": 41,
+   "name": "Fatty acid metabolism & CYPs",
+   "category": "Lipid Metabolism & Foam Cell Formation"
+  },
+  {
+   "id": 42,
+   "name": "DNA replication & chromatin",
+   "category": "Cell Cycle & DNA"
+  },
+  {
+   "id": 43,
+   "name": "Cell cycle & mitosis",
+   "category": "Cell Cycle & DNA"
+  },
+  {
+   "id": 44,
+   "name": "Interferon response",
+   "category": "Immune & Inflammatory Responses"
+  },
+  {
+   "id": 45,
+   "name": "Developmental receptor signaling",
+   "category": "Low pathway enrichment"
+  },
+  {
+   "id": 46,
+   "name": "Histones & cell division",
+   "category": "Cell Cycle & DNA"
+  },
+  {
+   "id": 47,
+   "name": "Intracellular vesicles",
+   "category": "Low pathway enrichment"
+  },
+  {
+   "id": 48,
+   "name": "Electrochemical processes",
+   "category": "Low pathway enrichment"
+  },
+  {
+   "id": 49,
+   "name": "SMC contraction & signaling",
+   "category": "Vascular Smooth Muscle Cell Biology"
+  },
+  {
+   "id": 50,
+   "name": "RNA processing & contraction",
+   "category": "Low pathway enrichment"
+  }
+ ]
+}

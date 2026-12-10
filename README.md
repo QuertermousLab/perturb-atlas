@@ -19,10 +19,13 @@ gene being viewed.
 ## Layout
 
 ```
-src/data/screens.json   the public screens: titles, descriptions, IGVF accessions, numbers on the home page
+src/data/screens.json   the public screens: titles, descriptions, IGVF accessions, numbers on the home page,
+                        alternative analyses of a screen (`analyses`) and its PerturbNMF programs (`programs`)
+src/data/program-names/ short names and categories of the gene programs (edit here; no data release needed)
 src/pages/              home page (index.astro) and one viewer page per screen ([screen].astro)
 src/viewer/             viewer script, data reader, canvas plots and styles
-scripts/                export-screens.sh (run on THOR) and fetch-data.sh (used by the build)
+scripts/                export-screens.sh (run on THOR), fetch-data.sh (used by the build), and the converters
+                        mixscale_to_viewer.py and programs_to_viewer.py that export-screens.sh calls
 DATA_VERSION            the data release the build uses
 ```
 
@@ -31,6 +34,19 @@ DATA_VERSION            the data release the build uses
 The screens' files are not in git. Each screen is one `.tar` asset of a GitHub release (`data-v1`, …) holding the files
 written by the Omics Canvas converters (`project.json`, `targets.json`, `de.bin` / `de.idx`, `bygene.bin` / `bygene.idx`,
 or `tests.json` for enhancer screens) and any report pages. The build downloads them into `public/data/<screen>/`.
+
+### Analyses and gene programs
+
+A screen can be shown under more than one analysis. The 971-gene HCASMC screen has the SCEPTRE results released on IGVF
+(default) and the lab's Mixscale re-analysis (`?a=mixscale`), switched in the page header. Each analysis has its own data
+folder; the Mixscale one (`hcasmc-genome-scale-perturbseq-mixscale`) is written by `scripts/mixscale_to_viewer.py` from
+the per-target Mixscale tables, whose log2FC column is control vs perturbed and is negated so that knockdown is negative.
+
+The same screen's `programs.json` (written by `scripts/programs_to_viewer.py` from the PerturbNMF MAST table) lists the
+gene programs each target changes at FDR < 0.05. The viewer shows them under the selected target, named from
+`src/data/program-names/`, each linking to its page in the PerturbNMF program explorer (`program_viewer.html#program-N`).
+
+### Updating data
 
 To update or add a screen:
 
@@ -43,8 +59,6 @@ To update or add a screen:
    echo data-v2 > DATA_VERSION
    ```
 4. Open a pull request; merging it to `main` deploys the site.
-
-Only publish screens whose data are public (released on the IGVF Data Portal or published).
 
 ## Develop
 

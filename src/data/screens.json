@@ -4,12 +4,20 @@
     "kind": "perturbseq",
     "title": "HCASMC TSS CRISPRi · Perturb-seq (971 genes)",
     "short": "971-gene Perturb-seq in coronary artery SMCs",
-    "description": "CRISPRi at the TSS of 971 genes in HCASMC, single-cell readout (Parse); SCEPTRE knockdown and global tests on 4,148 readout genes.",
+    "description": "CRISPRi at the TSS of 971 genes in HCASMC, single-cell readout (Parse). Two analyses of the same screen: SCEPTRE knockdown and global tests on 4,148 readout genes (released on IGVF), and Mixscale perturbation-weighted differential expression on 10,423 readout genes.",
     "species": "Human", "assembly": "GRCh38", "cell": "HCASMC",
     "method": "SCEPTRE (calibrated CRISPR screen tests)",
     "sources": [{ "accession": "IGVFDS6248NDUW", "url": "https://data.igvf.org/analysis-sets/IGVFDS6248NDUW/" }],
     "stats": { "targets": 971, "genes": 4149, "tested": 2837803, "significant": 8456 },
-    "reports": [{ "title": "PerturbNMF gene program explorer (K = 50)", "file": "program_viewer.html" }]
+    "reports": [{ "title": "PerturbNMF gene program explorer (K = 50)", "file": "program_viewer.html" }],
+    "analyses": [
+      { "id": "sceptre", "label": "SCEPTRE · IGVF", "method": "SCEPTRE (calibrated CRISPR screen tests)",
+        "note": "SCEPTRE knockdown and global tests on 4,148 readout genes, as released on the IGVF Data Portal." },
+      { "id": "mixscale", "label": "Mixscale", "data": "hcasmc-genome-scale-perturbseq-mixscale",
+        "method": "Mixscale (perturbation-score-weighted differential expression)",
+        "note": "The lab's Mixscale re-analysis of the same cells (Jiang et al., Nat Cell Biol 2025): differential expression weighted by each cell's perturbation score, 10,423 readout genes. log2FC is perturbed vs non-targeting cells." }
+    ],
+    "programs": { "data": "programs.json", "viewer": "program_viewer.html", "names": "hcasmc-k50", "fdr": 0.05 }
   },
   {
     "id": "hcasmc-tss-perturbseq",
